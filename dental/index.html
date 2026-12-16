@@ -661,6 +661,7 @@
                 flex-direction: column;
             }
         }
+        .contact-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     </style>
 
     <script type="application/ld+json">
@@ -919,24 +920,27 @@
                 </div>
 
                 <div class="form-panel">
-                    <form id="contact-form">
+                    <form id="contact-form" method="post" action="/api/contact" data-source="dental">
                         <div class="form-grid">
-                            <input type="text" class="field" name="from_name" placeholder="Name">
-                            <input type="text" class="field" name="company" placeholder="Practice name">
-                            <input type="text" class="field" name="website" placeholder="Practice website">
-                            <input type="email" class="field" name="reply_to" placeholder="Email">
+                            <input type="text" class="field" name="from_name" maxlength="120" placeholder="Name" required>
+                            <input type="text" class="field" name="company" maxlength="200" placeholder="Practice name">
+                            <input type="text" class="field" name="website" maxlength="500" placeholder="Practice website">
+                            <input type="email" class="field" name="reply_to" maxlength="254" placeholder="Email" required>
                         </div>
 
-                        <textarea class="field" name="message" rows="6"
+                        <textarea class="field" name="message" maxlength="5000" rows="6"
                             placeholder="Tell us what changed: who bought the practice, the previous owner or practice name, and what looks inconsistent online."
                             required></textarea>
 
+                        <label class="contact-trap" aria-hidden="true">Leave blank<input name="fax" tabindex="-1" autocomplete="off"></label>
+                        <div data-verification data-sitekey="__TURNSTILE_SITE_KEY__"></div>
                         <div class="form-actions">
                             <button id="contact-submit" type="submit" class="btn primary">Contact PRIZIX</button>
                             <div class="form-note">
                                 We’ll follow up after reviewing the practice handoff.
                             </div>
                         </div>
+                        <div id="form-message" role="status"></div>
                     </form>
                 </div>
             </div>
@@ -957,46 +961,7 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-    <script>
-        (function () {
-            const PUBLIC_KEY = "wVP3zJmzfenZKTdCK";
-            const SERVICE_ID = "service_53rotdr";
-            const TEMPLATE_ID = "template_oas5l2v";
-
-            emailjs.init({ publicKey: PUBLIC_KEY });
-
-            const form = document.getElementById("contact-form");
-            const btn = document.getElementById("contact-submit");
-
-            form.addEventListener("submit", function (e) {
-                e.preventDefault();
-
-                btn.disabled = true;
-                const originalText = btn.textContent;
-                btn.textContent = "Sending...";
-
-                emailjs
-                    .sendForm(SERVICE_ID, TEMPLATE_ID, form)
-                    .then(function (result) {
-                        console.log("EmailJS success:", result);
-                        alert("Sent!");
-                        form.reset();
-                    })
-                    .catch(function (error) {
-                        console.error("EmailJS error:", error);
-                        alert("Not sent. Check Console.");
-
-                        if (error && error.text) console.error("EmailJS error.text:", error.text);
-                    })
-                    .finally(function () {
-                        btn.disabled = false;
-                        btn.textContent = originalText;
-                    });
-            });
-        })();
-    </script>
+    <script src="/assets/contact.js" defer></script>
 </body>
 
 </html>
