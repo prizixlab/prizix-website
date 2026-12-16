@@ -1,0 +1,5 @@
+research/
+tests/
+*.md
+.env*
+dist/
