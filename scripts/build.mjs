@@ -17,4 +17,5 @@ for (const file of ['index.html', 'dental/index.html', 'estimate/index.html']) {
     const html = await readFile(file, 'utf8');
     await writeFile('dist/' + file, html.replace('__TURNSTILE_SITE_KEY__', sitekey));
 }
-for (const file of ['assets', 'favicon.svg', 'prizix-social-preview.png']) await cp(file, 'dist/' + file, { recursive: true });
+for (const file of ['assets', 'favicon.svg', 'prizix-social-preview.png', 'robots.txt', 'sitemap.xml',
+    'about', 'ai-search-visibility', 'insights', 'shopify', 'store-audit', 'website-redesign']) await cp(file, 'dist/' + file, { recursive: true });

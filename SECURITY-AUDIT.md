@@ -2,6 +2,12 @@
 
 Reviewed December 16, 2026 against main at `55a7df2`. The branch changes the homepage, dental inquiry and estimator submission paths together. Production is still on the browser-based delivery path.
 
+## December 16 preview update
+
+The GitHub production branch had advanced to `b97ecdd` beyond the original local audit baseline. The hardening branch now includes its service and article pages, robots.txt, sitemap.xml and store audit checkout links. The checkout links are ordinary external HTTPS links to Stripe. No payment credentials, browser SDK, checkout API or webhook appear in this revision. The earlier observations about absent payment links apply only to the original three-page review. The build now includes these newer routes and assets.
+
+Vercel identifies main as the production branch for www.prizix.com. Cloudflare confirmed creation of PRIZIX Production with both requested hostnames, Managed mode and pre-clearance off. Vercel confirmed saving the production widget keys, allowed origins and hash secret. Deployment and real delivery verification are pending.
+
 ## Findings
 
 | Severity | Evidence and impact | Disposition |
